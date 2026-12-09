@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block c %}
+<section class="split">
+<div class="lead">
+<span class="pill fade">Python hosting platform</span>
+<h1 class="fade d1">Host your<span class="rot"><b>Telegram bots</b><b>Discord bots</b><b>Flask apps</b><b>Python scripts</b></span><span class="grad">nonstop, 24/7.</span></h1>
+<p class="mut sub fade d2">Upload any Python file or a zip. Requirements install automatically and your project keeps running, with a live console and terminal.</p>
+<div class="cta-row fade d3">{% if logged %}<a class="btn" href="/dashboard">Open dashboard</a>{% else %}<a class="btn" href="{{ '/register' if reg else '/login' }}">Get started</a><a class="btn ghost" href="/login">Login</a>{% endif %}</div>
+<div class="stats fade d3"><div><b id="s1">0</b><span>Users</span></div><div><b id="s2">0</b><span>Projects</span></div><div><b id="s3">0</b><span>Running now</span></div></div>
+</div>
+<div class="side fade d2">{% include "_art.html" %}</div>
+</section>
+<h2 class="c sec rv">How it works</h2>
+<section class="steps">
+<div class="card rv"><span class="num">1</span><h3>Upload</h3><p class="mut">Drop a .py file, several files or a zip. Any structure works.</p></div>
+<div class="card rv"><span class="num">2</span><h3>Auto setup</h3><p class="mut">Imports are detected, packages installed and requirements.txt is created.</p></div>
+<div class="card rv"><span class="num">3</span><h3>Runs nonstop</h3><p class="mut">Your project starts and a watchdog restarts it if it ever crashes.</p></div>
+</section>
+<section class="feats">
+<div class="card feat rv"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><h3>Any Python file</h3><p class="mut">main.py, app.py, a single script or a full project.</p></div>
+<div class="card feat rv"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"/></svg><h3>Auto requirements</h3><p class="mut">Detected from your imports, even if you upload none.</p></div>
+<div class="card feat rv"><svg viewBox="0 0 24 24"><path d="M4 17l6-5-6-5M12 19h8"/></svg><h3>Console and terminal</h3><p class="mut">Live logs and commands like pip install in the browser.</p></div>
+<div class="card feat rv"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h3>Secrets and env</h3><p class="mut">Store tokens as environment variables, hidden from view.</p></div>
+</section>
+<section class="card cta rv"><h2>Ready to host your project?</h2><p class="mut">Create an account and deploy in under a minute.</p>
+<a class="btn" href="{{ '/dashboard' if logged else ('/register' if reg else '/login') }}">{{ 'Open dashboard' if logged else 'Get started' }}</a></section>
+{% endblock %}{% block s %}<script>fetch("/api/stats").then(r=>r.json()).then(d=>{countUp($("#s1"),d.users);countUp($("#s2"),d.projects);countUp($("#s3"),d.running)}).catch(()=>{});</script>{% endblock %}

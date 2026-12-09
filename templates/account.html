@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block t %}Account - VOIDX{% endblock %}{% block c %}
+<a class="back" href="/dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Projects</a>
+<h2>Account</h2><p class="mut sm" style="margin:4px 0 18px">Signed in as <b style="color:#fff">{{ user }}</b>{% if admin %} <span class="chip">ADMIN</span>{% else %} - {{ n }} of {{ limit }} projects used{% endif %}</p>
+<div class="card" style="max-width:520px"><h4>CHANGE PASSWORD</h4>
+<label>Current password</label><input id="cp" type="password" autocomplete="current-password">
+<label>New password</label><input id="np" type="password" autocomplete="new-password">
+<label>Confirm new password</label><input id="np2" type="password" autocomplete="new-password">
+<button class="btn sm" onclick="chpw()">Update password</button></div>
+{% if not admin %}<div class="card" style="max-width:520px"><h4>DELETE ACCOUNT</h4><p class="mut" style="font-size:14px;margin-bottom:12px">This permanently deletes your account, all projects and files.</p>
+<label>Confirm with your password</label><input id="dp" type="password" autocomplete="current-password"><button class="btn sm red" onclick="delAcc()">Delete my account</button></div>{% endif %}
+{% endblock %}{% block s %}<script>
+async function chpw(){if($("#np").value!=$("#np2").value)return toast("Passwords do not match","err");try{await post("/api/account/password",{current:$("#cp").value,new:$("#np").value});toast("Password updated");$("#cp").value=$("#np").value=$("#np2").value=""}catch(e){toast(e.message,"err")}}
+async function delAcc(){if(!await ask("Delete your account and everything in it?","Delete"))return;try{await post("/api/account/delete",{password:$("#dp").value});location="/"}catch(e){toast(e.message,"err")}}
+</script>{% endblock %}
